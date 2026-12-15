@@ -8,7 +8,8 @@ Everything here is released under the [Creative Commons Attribution-ShareAlike 4
 
 | Path | Contents |
 |---|---|
-| `content/` | 929 JSON files, one per chapter: contemporary Hebrew by verse number (`modern`), a chapter title, and "the story behind the chapter" (`story`). These files do not contain the traditional text. |
+| `content/` | 929 JSON files, one per chapter: contemporary Hebrew by verse number (`modern`), a chapter title, and "the story behind the chapter" (`story`). The traditional text is in `orig/`. |
+| `orig/<BOOK>/<NNN>.json` | 929 JSON files, one per chapter: the traditional text (MAM) with vowels and cantillation marks. See "The `orig/` files" below. |
 | `tanakh-modern-he.epub` | The complete e-book: the traditional text, the contemporary layer and the stories. |
 | `LICENSE` | CC BY-SA 4.0 legal code. |
 
@@ -24,11 +25,27 @@ MAM was prepared by Seth (Avi) Kadish from materials he developed at Hebrew Wiki
 
 The wording, spelling, vowels and cantillation marks were not edited. The changes are in markup and presentation:
 
-- Converted from JSON to e-book pages, with verse numbers and styling.
+- Converted from JSON to e-book pages, with verse numbers and styling, and to the simpler JSON files in `orig/`.
 - Where the written and read forms differ (ketiv and qere), both are shown: the ketiv in round brackets, then the qere. Words read but not written are in square brackets, and words written but not read are in round brackets.
 - Section breaks are shown as the letters פ and ס.
 - In the passages with two cantillation systems (such as Genesis 35:22), only the combined form is shown.
 - The editors' notes in the MAM-simple files are not shown.
+
+### The `orig/` files
+
+Book codes, chapter numbers and verse numbers match `content/` (MAM versification, 23,202 verses). Each file has `book`, `chapter` and `verses`. Positions (`at`, `len`) count characters in `text`. Each verse has:
+
+| Field | Meaning |
+|---|---|
+| `verse` | Verse number |
+| `text` | The verse as shown in the e-book: ketiv in round brackets followed by the qere, and the other display rules listed above |
+| `kq` | Ketiv and qere places: `at`, `len`, `ketiv`, `qere`. `ketiv` is null for a word read but not written; `qere` is null for a word written but not read. Places where MAM marks the difference as trivial are not listed. |
+| `break_after` | Section break after the verse: `petucha`, `setuma` or `inverted_nun` |
+| `breaks_inside` | The same marks inside a verse: `at`, `len`, `type` |
+| `letters` | Letters written `large`, `small` or `hung`: `at`, `len`, `style` |
+| `repeated_ending` | The verse repeated at the end of a book, in round brackets in `text`: `at`, `len` |
+
+Fields other than `verse` and `text` appear only where they apply. These files are adapted from MAM and released under CC BY-SA 4.0.
 
 ## The contemporary Hebrew layer and the chapter stories
 
